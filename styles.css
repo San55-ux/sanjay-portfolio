@@ -1,0 +1,318 @@
+/* Core Custom Layout Settings for Sanjay D. Portfolio */
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Outfit:wght@300;400;600;700&display=swap');
+
+:root {
+    --bg-dark: #0b0f19;
+    --card-bg: rgba(13, 19, 33, 0.45);
+    --border-glow: rgba(37, 99, 235, 0.15);
+    --text-glow: 0 0 10px rgba(255, 255, 255, 0.15);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* Fluid Aurora Background Blobs */
+.aurora-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    transition: opacity 0.5s ease;
+}
+
+.blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.22;
+    mix-blend-mode: screen;
+    animation: floatBlob 25s infinite alternate ease-in-out;
+}
+
+.blob-1 {
+    top: -10%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, #2563eb 0%, transparent 80%);
+    animation-duration: 20s;
+}
+
+.blob-2 {
+    bottom: -15%;
+    left: -10%;
+    width: 550px;
+    height: 550px;
+    background: radial-gradient(circle, #7c3aed 0%, transparent 80%);
+    animation-duration: 28s;
+    animation-delay: -5s;
+}
+
+.blob-3 {
+    top: 40%;
+    right: 30%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, #4f46e5 0%, transparent 80%);
+    animation-duration: 22s;
+    animation-delay: -10s;
+}
+
+@keyframes floatBlob {
+    0% {
+        transform: translate(0px, 0px) scale(1);
+    }
+    50% {
+        transform: translate(50px, -60px) scale(1.15);
+    }
+    100% {
+        transform: translate(-30px, 40px) scale(0.9);
+    }
+}
+
+/* Shooting Stars Overlay */
+.stars-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.shooting-star {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    height: 2px;
+    background: linear-gradient(-45deg, #ffffff, rgba(0, 0, 255, 0));
+    border-radius: 999px;
+    filter: drop-shadow(0 0 6px #ffffff);
+    animation: tail 3s ease-in-out infinite, shooting 3s ease-in-out infinite;
+}
+
+@keyframes tail {
+    0% { width: 0; }
+    30% { width: 100px; }
+    100% { width: 0; }
+}
+
+@keyframes shooting {
+    0% { transform: translateX(0) translateY(0) rotate(-45deg); }
+    100% { transform: translateX(-300px) translateY(300px) rotate(-45deg); }
+}
+
+/* Sidebar Nav Tab Interactions */
+.nav-tab {
+    position: relative;
+    color: #94a3b8;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-left: 3px solid transparent;
+}
+
+.nav-tab:hover {
+    background-color: rgba(255, 255, 255, 0.03);
+    color: #cbd5e1;
+}
+
+.nav-tab.active {
+    background-color: rgba(59, 130, 246, 0.08);
+    color: #3b82f6;
+    border-left-color: #3b82f6;
+    box-shadow: inset 4px 0 10px rgba(59, 130, 246, 0.03);
+}
+
+/* Version Toggle Button style */
+.version-btn {
+    transition: all 0.3s ease;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.version-btn:hover {
+    border-color: rgba(37, 99, 235, 0.4);
+    background: rgba(37, 99, 235, 0.08);
+}
+
+/* DUAL VERSION THEMES OVERRIDES */
+.minimalist-only {
+    display: none !important;
+}
+
+body.theme-minimalist {
+    background-color: #060911;
+}
+
+body.theme-minimalist .aurora-container {
+    opacity: 0.12;
+}
+
+body.theme-minimalist .stars-overlay {
+    display: none !important;
+}
+
+body.theme-minimalist .workstation-only {
+    display: none !important;
+}
+
+body.theme-minimalist .minimalist-only {
+    display: flex !important;
+}
+
+body.theme-minimalist .nav-tab.active {
+    background-color: rgba(139, 92, 246, 0.08);
+    color: #a78bfa;
+    border-left-color: #a78bfa;
+}
+
+/* 3D Perspective Browser Mockups */
+.project-mockup-card {
+    perspective: 1000px;
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.3s;
+}
+
+.project-mockup-card:hover {
+    border-color: rgba(37, 99, 235, 0.4);
+    box-shadow: 0 10px 30px rgba(37, 99, 235, 0.08);
+}
+
+body.theme-minimalist .project-mockup-card:hover {
+    border-color: rgba(139, 92, 246, 0.4);
+    box-shadow: 0 10px 30px rgba(139, 92, 246, 0.08);
+}
+
+/* Interactive Auto-Typing Cursor */
+.typing-output::after {
+    content: '|';
+    animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* Glass Card Tilt Hover Glow Effects */
+.glass-card, .certificate-badge-card, .hackathon-card {
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(16px);
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+
+.glass-card:hover, .certificate-badge-card:hover, .hackathon-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(37, 99, 235, 0.3);
+    box-shadow: 0 10px 30px rgba(37, 99, 235, 0.05);
+}
+
+body.theme-minimalist .glass-card:hover, 
+body.theme-minimalist .certificate-badge-card:hover, 
+body.theme-minimalist .hackathon-card:hover {
+    border-color: rgba(139, 92, 246, 0.3);
+    box-shadow: 0 10px 30px rgba(139, 92, 246, 0.05);
+}
+
+/* Cursor Glow Overlay */
+.glass-card::before, .certificate-badge-card::before, .hackathon-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(800px circle at var(--mouse-x, 0) var(--mouse-y, 0), rgba(255,255,255,0.06), transparent 40%);
+    z-index: 1;
+    pointer-events: none;
+}
+
+.glass-card *, .certificate-badge-card *, .hackathon-card * {
+    position: relative;
+    z-index: 2;
+}
+
+/* Skills Section Styles */
+.skill-group {
+    background: rgba(255, 255, 255, 0.01);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 12px;
+    padding: 18px;
+    transition: all 0.3s ease;
+}
+
+.skill-group:hover {
+    border-color: rgba(59, 130, 246, 0.15);
+    background: rgba(255, 255, 255, 0.02);
+}
+
+body.theme-minimalist .skill-group:hover {
+    border-color: rgba(139, 92, 246, 0.15);
+}
+
+.skill-pill {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    color: #cbd5e1;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-family: 'Fira Code', monospace;
+    transition: all 0.2s ease;
+    cursor: default;
+}
+
+.skill-pill:hover {
+    background: rgba(59, 130, 246, 0.12);
+    border-color: rgba(59, 130, 246, 0.35);
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+body.theme-minimalist .skill-pill:hover {
+    background: rgba(139, 92, 246, 0.12);
+    border-color: rgba(139, 92, 246, 0.35);
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #0b0f19;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(37, 99, 235, 0.4);
+}
+
+/* Reveal on scroll animations */
+.hidden-element {
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.show-element {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Ronaldo SIUUU Slow Pulse Animation */
+@keyframes pulseSlow {
+    0%, 100% { opacity: 0.95; transform: scale(1); }
+    50% { opacity: 0.75; transform: scale(1.015); }
+}
+
+.animate-pulse-slow {
+    animation: pulseSlow 3s infinite ease-in-out;
+}

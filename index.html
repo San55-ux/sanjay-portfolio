@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanjay D — Advanced AI & Security Systems Workstation</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;700&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        mono: ['Fira Code', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            blue: '#3b82f6',
+                            purple: '#8b5cf6',
+                            emerald: '#10b981',
+                            dark: '#0f172a',
+                            light: '#f8fafc',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#0b0f19] text-[#f8fafc] overflow-hidden font-sans h-screen flex flex-col md:flex-row theme-workstation">
+
+    <!-- Fluid Aurora Gradients (Background) -->
+    <div class="aurora-container">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- Shooting Stars Background -->
+    <div id="stars-container" class="stars-overlay"></div>
+
+    <!-- 1. LEFT SIDEBAR: Navigation & Profile (Dashboard Style) -->
+    <aside class="w-full md:w-80 border-b md:border-b-0 md:border-r border-white/[0.08] bg-[#0d1321]/70 backdrop-blur-xl flex flex-col justify-between z-10 p-6">
+        <div>
+            <!-- Profile Info -->
+            <div class="flex items-center gap-4 mb-8">
+                <div class="w-12 h-12 rounded-xl bg-gradient-to-tr from-brand-blue to-brand-purple flex items-center justify-center font-bold text-white text-lg shadow-lg shadow-blue-500/25">
+                    SD
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold tracking-tight">Sanjay D<span class="text-brand-blue">.</span></h1>
+                    <span class="text-xs text-gray-400 font-mono">MTech Software Eng.</span>
+                </div>
+            </div>
+
+            <!-- Tab Menu -->
+            <nav class="space-y-1.5" id="sidebar-nav">
+                <button class="nav-tab active w-full text-left flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-semibold transition-all" data-tab="dashboard">
+                    <i class="fa-solid fa-gauge-high"></i> Terminal Workstation
+                </button>
+                <button class="nav-tab w-full text-left flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-semibold transition-all" data-tab="about">
+                    <i class="fa-solid fa-user-gear"></i> System Profile
+                </button>
+                <button class="nav-tab w-full text-left flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-semibold transition-all" data-tab="projects">
+                    <i class="fa-solid fa-diagram-project"></i> Project Vault
+                </button>
+                <button class="nav-tab w-full text-left flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-semibold transition-all" data-tab="credentials">
+                    <i class="fa-solid fa-award"></i> Licenses & Certs
+                </button>
+                <button class="nav-tab w-full text-left flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-semibold transition-all" data-tab="hackathons">
+                    <i class="fa-solid fa-trophy"></i> Hackathon Records
+                </button>
+            </nav>
+        </div>
+
+        <!-- Sidebar Footer Connections -->
+        <div class="mt-8 pt-6 border-t border-white/[0.06] space-y-4">
+            <div class="flex justify-around text-lg text-gray-500">
+                <a href="https://github.com/San55-ux" target="_blank" class="hover:text-white transition-colors" title="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="https://linkedin.com/in/sanjay55/" target="_blank" class="hover:text-white transition-colors" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="mailto:dsanjayds5@gmail.com" class="hover:text-white transition-colors" title="Email"><i class="fa-regular fa-envelope"></i></a>
+                <a href="tel:+919600352131" class="hover:text-white transition-colors" title="Phone"><i class="fa-solid fa-phone"></i></a>
+            </div>
+            <div class="text-[10px] text-gray-600 font-mono text-center">
+                System Status: <span class="text-brand-emerald">ONLINE</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- 2. MAIN CONTENT AREA -->
+    <main class="flex-1 flex flex-col overflow-hidden z-10">
+        <!-- Top Status Bar -->
+        <header class="h-16 border-b border-white/[0.08] bg-[#0b0f19]/40 backdrop-blur-md px-6 flex items-center justify-between flex-shrink-0">
+            <div class="flex items-center gap-4 text-xs font-mono text-gray-500">
+                <span>HOST: sanjay-workstation</span>
+                <span class="hidden md:inline">•</span>
+                <span class="hidden md:inline">IP: 127.0.0.1</span>
+            </div>
+            <div class="flex items-center gap-3 text-xs">
+                <!-- Version Switching Theme Toggle -->
+                <button id="version-toggle-btn" class="version-btn flex items-center gap-2 px-3 py-1.5 rounded-lg border border-white/[0.08] text-gray-400 hover:text-white transition-all text-xs font-sans font-medium">
+                    <i class="fa-solid fa-code-compare text-brand-blue"></i>
+                    <span id="version-status-text">Version: Workstation</span>
+                </button>
+                <div class="flex items-center gap-2 bg-white/[0.03] border border-white/[0.06] px-3 py-1.5 rounded-full text-gray-400 workstation-only">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-emerald animate-pulse"></span>
+                    <span>API Server Active</span>
+                </div>
+                <div class="text-gray-500">Views: <span id="visitor-count" class="text-gray-300 font-semibold">...</span></div>
+            </div>
+        </header>
+
+        <!-- Viewport panel: Scrollable vertically with all sections -->
+        <div class="flex-1 overflow-y-auto p-6 md:p-8 space-y-16 scroll-smooth" id="content-viewport">
+            
+            <!-- SECTION 1: WORKSTATION / DASHBOARD -->
+            <section class="portfolio-section space-y-6 pb-12 border-b border-white/[0.04]" id="section-dashboard">
+                <!-- Welcome Billboard -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <div class="lg:col-span-7 space-y-4">
+                        <span class="text-xs font-bold text-brand-blue uppercase tracking-widest font-mono">Welcome to Workstation V2.6</span>
+                        <h2 class="text-4xl md:text-5xl font-bold tracking-tight leading-tight">
+                            Sanjay D<span class="text-brand-blue">.</span> <br>
+                            <span class="text-gray-400">Software Systems & AI Developer</span>
+                        </h2>
+                        <p class="text-sm text-gray-400 leading-relaxed max-w-lg">
+                            An Integrated MTech Software Engineering student at Vellore Institute of Technology (VIT University) specializing in Generative AI prompting sandboxes, secure networking, and real-time observability.
+                        </p>
+                    </div>
+
+                    <!-- Live Terminal Console (Workstation Mode Only) -->
+                    <div class="lg:col-span-5 w-full workstation-only">
+                        <div class="terminal-card border border-white/[0.08] rounded-xl overflow-hidden shadow-2xl bg-[#0d1321]/70 backdrop-blur-xl">
+                            <div class="bg-[#162238]/60 px-4 py-2.5 flex items-center justify-between border-b border-white/[0.06] text-xs">
+                                <div class="flex gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-[#ff5f56]"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-[#27c93f]"></span>
+                                </div>
+                                <span class="font-mono text-gray-500">terminal.sh</span>
+                            </div>
+                            <div class="p-4 font-mono text-[11px] text-gray-400 space-y-2.5">
+                                <div><span class="text-brand-blue">sanjay@vit:~$</span> ./load_profile</div>
+                                <div class="text-gray-300">Loading system metrics and project indices...</div>
+                                <div><span class="text-brand-blue">sanjay@vit:~$</span> check_security_pipeline</div>
+                                <div class="text-[#38bdf8]">SIEM: 127.0.0.1 -> Active (Windows event parsing)</div>
+                                <div><span class="text-brand-blue">sanjay@vit:~$</span> cat certs/aws.txt</div>
+                                <div class="typing-output text-brand-purple">
+                                    <!-- Typing logs injected here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ronaldo SIUUU Celebration SVG (Minimalist Mode Only) -->
+                    <div class="lg:col-span-5 w-full flex justify-center items-center minimalist-only animate-pulse-slow py-4">
+                        <svg class="w-full max-w-[260px] h-auto drop-shadow-[0_0_20px_rgba(139,92,246,0.35)]" viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="siuGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#3b82f6" />
+                                    <stop offset="100%" stop-color="#8b5cf6" />
+                                </linearGradient>
+                                <filter id="neonGlow" x="-25%" y="-25%" width="150%" height="150%">
+                                    <feGaussianBlur stdDeviation="5" result="blur" />
+                                    <feMerge>
+                                        <feMergeNode in="blur" />
+                                        <feMergeNode in="SourceGraphic" />
+                                    </feMerge>
+                                </filter>
+                            </defs>
+                            
+                            <!-- Head (Slightly tilted down) -->
+                            <circle cx="100" cy="38" r="9" stroke="url(#siuGlow)" stroke-width="2.5" filter="url(#neonGlow)"/>
+                            
+                            <!-- Torso and Neck -->
+                            <path d="M100 47 L100 52 M88 56 L112 56 M100 52 L88 56 L94 95 L106 95 L112 56 L100 52 Z" stroke="url(#siuGlow)" stroke-width="2.5" stroke-linejoin="round" filter="url(#neonGlow)"/>
+                            
+                            <!-- Outstretched arms (Classic SIUUU stance, wide back and down) -->
+                            <!-- Left Arm -->
+                            <path d="M88 56 L55 90 L38 120" stroke="url(#siuGlow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#neonGlow)"/>
+                            <!-- Right Arm -->
+                            <path d="M112 56 L145 90 L162 120" stroke="url(#siuGlow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#neonGlow)"/>
+                            
+                            <!-- Legs (Mid-air wide landing stance) -->
+                            <!-- Left Leg -->
+                            <path d="M94 95 L76 150 L60 200" stroke="url(#siuGlow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#neonGlow)"/>
+                            <!-- Right Leg -->
+                            <path d="M106 95 L124 150 L140 200" stroke="url(#siuGlow)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#neonGlow)"/>
+                            
+                            <!-- Ground Energy shockwave lines -->
+                            <ellipse cx="100" cy="210" rx="42" ry="12" stroke="rgba(139, 92, 246, 0.4)" stroke-width="1.5" filter="url(#neonGlow)"/>
+                            <ellipse cx="100" cy="210" rx="22" ry="6" stroke="rgba(59, 130, 246, 0.4)" stroke-width="1"/>
+                            
+                            <!-- SIUUUU! Text Tag -->
+                            <text x="100" y="235" text-anchor="middle" fill="#f8fafc" font-family="'Fira Code', monospace" font-size="12" font-weight="bold" letter-spacing="2">SIUUUU!</text>
+                        </svg>
+                    </div>
+                </div>
+
+                <!-- System Stats Bar (Live Indicators) -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mt-6 workstation-only">
+                    <div class="glass-card p-4 border border-white/[0.08] rounded-xl bg-white/[0.02]">
+                        <span class="text-[10px] font-bold text-gray-500 uppercase block mb-1">Network Sniffer</span>
+                        <div class="flex justify-between items-baseline">
+                            <span class="text-2xl font-bold font-mono text-brand-blue" id="live-packet-counter">8,520</span>
+                            <span class="text-[10px] text-brand-emerald">Packets Intercepted</span>
+                        </div>
+                    </div>
+                    <div class="glass-card p-4 border border-white/[0.08] rounded-xl bg-white/[0.02]">
+                        <span class="text-[10px] font-bold text-gray-500 uppercase block mb-1">SOCKS5 Routing</span>
+                        <div class="flex justify-between items-baseline">
+                            <span class="text-2xl font-bold font-mono text-brand-purple">Active</span>
+                            <span class="text-[10px] text-gray-500">Port 1080</span>
+                        </div>
+                    </div>
+                    <div class="glass-card p-4 border border-white/[0.08] rounded-xl bg-white/[0.02]">
+                        <span class="text-[10px] font-bold text-gray-500 uppercase block mb-1">System Telemetry</span>
+                        <div class="flex justify-between items-baseline">
+                            <span class="text-2xl font-bold font-mono text-brand-blue">Prometheus</span>
+                            <span class="text-[10px] text-gray-500">Exporter Up</span>
+                        </div>
+                    </div>
+                    <div class="glass-card p-4 border border-white/[0.08] rounded-xl bg-white/[0.02]">
+                        <span class="text-[10px] font-bold text-gray-500 uppercase block mb-1">Academic Status</span>
+                        <div class="flex justify-between items-baseline">
+                            <span class="text-xl font-bold font-mono text-[#cbd5e1]">7.44 CGPA</span>
+                            <span class="text-[10px] text-gray-500">MTech</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: ABOUT / PROFILE -->
+            <section class="portfolio-section space-y-6 py-8 border-b border-white/[0.04]" id="section-about">
+                <div class="max-w-3xl space-y-6">
+                    <h3 class="text-2xl font-bold tracking-tight">System Profile</h3>
+                    <div class="h-0.5 w-12 bg-brand-blue rounded"></div>
+                    
+                    <p class="text-gray-400 leading-relaxed text-sm">
+                        I am an Integrated M.Tech Software Engineering student at <strong>Vellore Institute of Technology (VIT University)</strong>, graduating in July 2027. My background focuses on building scalable software architectures, securing network protocols, and developing specialized prompt configurations.
+                    </p>
+                    <p class="text-gray-400 leading-relaxed text-sm">
+                        I currently serve as a <strong>Cybersecurity Virtual Intern at ShadowFox</strong>, where I gain practical experience implementing defensive concepts, setting up secure APIs, and auditing logs for DevSecOps pipelines.
+                    </p>
+
+                    <!-- Education & Experience Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
+                        <div class="border border-white/[0.08] bg-[#0d1321]/40 p-5 rounded-xl">
+                            <h4 class="font-bold text-sm mb-3"><i class="fa-solid fa-graduation-cap text-brand-blue mr-2"></i> Education</h4>
+                            <div class="space-y-3 text-xs text-gray-400">
+                                <div>
+                                    <strong class="text-white font-semibold">VIT University</strong><br>
+                                    MTech Integrated Software Engineering<br>
+                                    <span class="text-gray-500">Sept 2022 - July 2027 (7.44 CGPA)</span>
+                                </div>
+                                <div class="border-t border-white/[0.06] pt-3">
+                                    <strong class="text-white font-semibold">Cluny Matric Hr. Sec. School</strong><br>
+                                    Higher Secondary Certificate<br>
+                                    <span class="text-gray-500">July 2019 - July 2022</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border border-white/[0.08] bg-[#0d1321]/40 p-5 rounded-xl">
+                            <h4 class="font-bold text-sm mb-3"><i class="fa-solid fa-briefcase text-brand-blue mr-2"></i> Experience</h4>
+                            <div class="space-y-3 text-xs text-gray-400">
+                                <div>
+                                    <strong class="text-white font-semibold">Cybersecurity Virtual Intern</strong><br>
+                                    ShadowFox (Remote)<br>
+                                    <span class="text-gray-500">Mar 2026 - Present</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Technical Skills Grid -->
+                    <div class="pt-6 space-y-4">
+                        <h4 class="font-bold text-sm tracking-tight"><i class="fa-solid fa-screwdriver-wrench text-brand-blue mr-2"></i> Technical Core</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <!-- Skill Group 1 -->
+                            <div class="skill-group space-y-3">
+                                <span class="text-[10px] font-bold text-brand-blue uppercase tracking-wider font-mono">Languages & Databases</span>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="skill-pill">Python</span>
+                                    <span class="skill-pill">SQL</span>
+                                    <span class="skill-pill">Java</span>
+                                    <span class="skill-pill">MySQL</span>
+                                    <span class="skill-pill">MongoDB</span>
+                                    <span class="skill-pill">Firebase</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Skill Group 2 -->
+                            <div class="skill-group space-y-3">
+                                <span class="text-[10px] font-bold text-brand-purple uppercase tracking-wider font-mono">AI / ML & Data Analytics</span>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="skill-pill">LLM APIs</span>
+                                    <span class="skill-pill">RAG Systems</span>
+                                    <span class="skill-pill">Prompt Engineering</span>
+                                    <span class="skill-pill">PyTorch</span>
+                                    <span class="skill-pill">Scikit-Learn</span>
+                                    <span class="skill-pill">Pandas</span>
+                                    <span class="skill-pill">NumPy</span>
+                                    <span class="skill-pill">Streamlit</span>
+                                    <span class="skill-pill">Flask / FastAPI</span>
+                                </div>
+                            </div>
+
+                            <!-- Skill Group 3 -->
+                            <div class="skill-group space-y-3">
+                                <span class="text-[10px] font-bold text-orange-400 uppercase tracking-wider font-mono">Infrastructure & DevOps</span>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="skill-pill">AWS (EC2/S3/IAM)</span>
+                                    <span class="skill-pill">Docker</span>
+                                    <span class="skill-pill">Git / GitHub</span>
+                                    <span class="skill-pill">CI/CD awareness</span>
+                                    <span class="skill-pill">REST APIs</span>
+                                </div>
+                            </div>
+
+                            <!-- Skill Group 4 -->
+                            <div class="skill-group space-y-3">
+                                <span class="text-[10px] font-bold text-brand-emerald uppercase tracking-wider font-mono">Monitoring & Security</span>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="skill-pill">Splunk</span>
+                                    <span class="skill-pill">Grafana</span>
+                                    <span class="skill-pill">Prometheus</span>
+                                    <span class="skill-pill">Node Exporter</span>
+                                    <span class="skill-pill">SIEM Ingestion</span>
+                                    <span class="skill-pill">Vulnerability Audit</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- SECTION 3: PROJECTS -->
+            <section class="portfolio-section space-y-6 py-8 border-b border-white/[0.04]" id="section-projects">
+                <div class="flex justify-between items-center flex-wrap gap-4">
+                    <div>
+                        <h3 class="text-2xl font-bold tracking-tight">Project Vault</h3>
+                        <div class="h-0.5 w-12 bg-brand-blue rounded mt-2"></div>
+                    </div>
+                    <!-- Filters inside panel -->
+                    <div class="flex gap-2 flex-wrap">
+                        <button class="filter-btn active text-xs border border-white/[0.08] px-3.5 py-1.5 rounded-lg bg-white/[0.02]" data-filter="all">All</button>
+                        <button class="filter-btn text-xs border border-white/[0.08] px-3.5 py-1.5 rounded-lg bg-white/[0.02]" data-filter="ai">AI</button>
+                        <button class="filter-btn text-xs border border-white/[0.08] px-3.5 py-1.5 rounded-lg bg-white/[0.02]" data-filter="security">Security</button>
+                        <button class="filter-btn text-xs border border-white/[0.08] px-3.5 py-1.5 rounded-lg bg-white/[0.02]" data-filter="systems">Systems</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Project 1: PromptOps Studio -->
+                    <div class="project-mockup-card flex flex-col justify-between p-5 border border-white/[0.08] rounded-xl bg-[#0d1321]/60" data-category="ai">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <span class="text-[10px] font-bold text-brand-blue uppercase tracking-wider">AI / Prompt Engineering</span>
+                                <a href="https://github.com/San55-ux" target="_blank" class="text-gray-400 hover:text-white"><i class="fa-brands fa-github"></i></a>
+                            </div>
+                            <h4 class="font-bold text-base mb-2">PromptOps Studio</h4>
+                            <p class="text-xs text-gray-400 leading-relaxed mb-4">An interactive workbench exposing dynamic variable compilation, Zero/Few-shot models configuration, and automated trace feedback loops that prompt LLMs iteratively to fix syntax and formatting anomalies.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="text-[9px] font-mono bg-white/[0.04] text-gray-400 px-2 py-0.5 rounded">FastAPI</span>
+                            <span class="text-[9px] font-mono bg-white/[0.04] text-gray-400 px-2 py-0.5 rounded">Pydantic</span>
+                            <span class="text-[9px] font-mono bg-white/[0.04] text-gray-400 px-2 py-0.5 rounded">Gemini API</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 2: Agentic Adaptive Data Mining Framework (AADMF) -->
+                    <div class="project-mockup-card flex flex-col justify-between p-5 border border-white/[0.08] rounded-xl bg-[#0d1321]/60" data-category="ai">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <span class="text-[10px] font-bold text-brand-purple uppercase tracking-wider">Machine Learning</span>
+                                <a href="https://github.com/San55-ux" target="_blank" class="text-gray-400 hover:text-white"><i class="fa-brands fa-github"></i></a>
+                            </div>
+                            <h4 class="font-bold text-base mb-2">Agentic Adaptive Data Mining Framework (AADMF)</h4>
+                            <p class="text-xs text-gray-400 leading-relaxed mb-4">Built an adaptive machine learning framework for streaming data with real-time concept drift detection. Implemented autonomous model selection using Isolation Forest and DBSCAN algorithms.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="text-[9px] font-mono bg-white/[0.04] text-gray-400 px-2 py-0.5 rounded">Python</span>
+                            <span class="text-[9px] font-mono bg-white/[0.04] text-gray-400 px-2 py-0.5 rounded">PyTorch</span>
+                            <span class="text-[9px] font-mono bg-white/[0.04] text-gray-400 px-2 py-0.5 rounded">DBSCAN</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 3: CloudPrompt RAG -->
+                    <div class="project-mockup-card flex flex-col justify-between p-5 border border-white/[0.08] rounded-xl bg-[#0d1321]/60" data-category="ai">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <span class="text-[10px] font-bold text-brand-blue uppercase tracking-wider">Serverless AI</span>
+                                <a href="https://github.com/San55-ux" target="_blank" class="text-gray-400 hover:text-white"><i class="fa-brands fa-github"></i></a>
+                            </div>
+                            <h4 class="font-bold text-base mb-2">CloudPrompt RAG</h4>
+                            <p class="text-xs text-gray-400 leading-relaxed mb-4">A serverless vector retrieval pipeline that parses document uploads, embeds contexts, and builds semantic search arrays. Logs token count audits, execution durations, and parameters to databases.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="text-[9px] font-mono bg-white/[0.04] text-gray-400 px-2 py-0.5 rounded">AWS Lambda</span>
+                            <span class="text-[9px] font-mono bg-white/[0.04] text-gray-400 px-2 py-0.5 rounded">DynamoDB</span>
+                            <span class="text-[9px] font-mono bg-white/[0.04] text-gray-400 px-2 py-0.5 rounded">S3</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 4: Async SOCKS5 Proxy -->
+                    <div class="project-mockup-card flex flex-col justify-between p-5 border border-white/[0.08] rounded-xl bg-[#0d1321]/60" data-category="systems">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <span class="text-[10px] font-bold text-[#f59e0b] uppercase tracking-wider">Network Routing</span>
+                                <a href="https://github.com/San55-ux/Async-socks5-proxy" target="_blank" class="text-gray-400 hover:text-white"><i class="fa-brands fa-github"></i></a>
+                            </div>
+                            <h4 class="font-bold text-base mb-2">Async SOCKS5 Proxy</h4>
+                            <p class="text-xs text-gray-400 leading-relaxed mb-4">An asynchronous SOCKS5 proxy server built to handle high-throughput, secure network routing. Designed for high efficiency and low latency, routing packets concurrently with non-blocking network socket programming.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="text-[9px] font-mono bg-white/[0.04] text-gray-400 px-2 py-0.5 rounded">Python</span>
+                            <span class="text-[9px] font-mono bg-white/[0.04] text-gray-400 px-2 py-0.5 rounded">Asyncio</span>
+                            <span class="text-[9px] font-mono bg-white/[0.04] text-gray-400 px-2 py-0.5 rounded">Sockets</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 5: Real-Time System Monitoring Dashboard -->
+                    <div class="project-mockup-card flex flex-col justify-between p-5 border border-white/[0.08] rounded-xl bg-[#0d1321]/60" data-category="systems">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <span class="text-[10px] font-bold text-brand-emerald uppercase tracking-wider">DevOps / Observability</span>
+                                <a href="https://github.com/San55-ux" target="_blank" class="text-gray-400 hover:text-white"><i class="fa-brands fa-github"></i></a>
+                            </div>
+                            <h4 class="font-bold text-base mb-2">Real-Time System Monitor</h4>
+                            <p class="text-xs text-gray-400 leading-relaxed mb-4">Developed a real-time infrastructure monitoring dashboard. Configured Node Exporter to collect metrics, PromQL queries to filter values, and Grafana to visualize telemetry deployed on Docker.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="text-[9px] font-mono bg-white/[0.04] text-gray-400 px-2 py-0.5 rounded">Grafana</span>
+                            <span class="text-[9px] font-mono bg-white/[0.04] text-gray-400 px-2 py-0.5 rounded">Prometheus</span>
+                            <span class="text-[9px] font-mono bg-white/[0.04] text-gray-400 px-2 py-0.5 rounded">Docker</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 6: AI-Based SIEM & Security Event Monitor -->
+                    <div class="project-mockup-card flex flex-col justify-between p-5 border border-white/[0.08] rounded-xl bg-[#0d1321]/60" data-category="security">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <span class="text-[10px] font-bold text-brand-blue uppercase tracking-wider">Cybersecurity</span>
+                                <a href="https://github.com/San55-ux" target="_blank" class="text-gray-400 hover:text-white"><i class="fa-brands fa-github"></i></a>
+                            </div>
+                            <h4 class="font-bold text-base mb-2">AI-Based SIEM & Security Monitor</h4>
+                            <p class="text-xs text-gray-400 leading-relaxed mb-4">Collected and analyzed Windows Security Event Logs to detect suspicious login activities and anomalies. Developed a Flask dashboard to visualize security alerts and authentication events.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="text-[9px] font-mono bg-white/[0.04] text-gray-400 px-2 py-0.5 rounded">Python</span>
+                            <span class="text-[9px] font-mono bg-white/[0.04] text-gray-400 px-2 py-0.5 rounded">Flask</span>
+                            <span class="text-[9px] font-mono bg-white/[0.04] text-gray-400 px-2 py-0.5 rounded">SIEM</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 7: Maize Plant Disease Predictor -->
+                    <div class="project-mockup-card flex flex-col justify-between p-5 border border-white/[0.08] rounded-xl bg-[#0d1321]/60" data-category="ai">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <span class="text-[10px] font-bold text-brand-blue uppercase tracking-wider">Deep Learning</span>
+                                <a href="https://github.com/San55-ux/PlantDisease_predict" target="_blank" class="text-gray-400 hover:text-white"><i class="fa-brands fa-github"></i></a>
+                            </div>
+                            <h4 class="font-bold text-base mb-2">Maize Leaf Disease Predictor</h4>
+                            <p class="text-xs text-gray-400 leading-relaxed mb-4">Developed an AI-based system to classify maize leaf diseases using CNN, MobileNet, ResNet, and Vision Transformer (ViT) models. Includes a Flask interface for real-time image uploads.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="text-[9px] font-mono bg-white/[0.04] text-gray-400 px-2 py-0.5 rounded">PyTorch</span>
+                            <span class="text-[9px] font-mono bg-white/[0.04] text-gray-400 px-2 py-0.5 rounded">CNN</span>
+                            <span class="text-[9px] font-mono bg-white/[0.04] text-gray-400 px-2 py-0.5 rounded">Transformers</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 8: GreenWatch IoT -->
+                    <div class="project-mockup-card flex flex-col justify-between p-5 border border-white/[0.08] rounded-xl bg-[#0d1321]/60" data-category="systems">
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <span class="text-[10px] font-bold text-[#f59e0b] uppercase tracking-wider">IoT & Hardware</span>
+                                <a href="https://github.com/San55-ux" target="_blank" class="text-gray-400 hover:text-white"><i class="fa-brands fa-github"></i></a>
+                            </div>
+                            <h4 class="font-bold text-base mb-2">GreenWatch IoT</h4>
+                            <p class="text-xs text-gray-400 leading-relaxed mb-4">Built an IoT-based monitoring system to collect real-time environmental data from multiple sensors. Transmitted sensor data to Firebase using Wi-Fi for cloud analytics and remote monitoring.</p>
+                        </div>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="text-[9px] font-mono bg-white/[0.04] text-gray-400 px-2 py-0.5 rounded">ESP32</span>
+                            <span class="text-[9px] font-mono bg-white/[0.04] text-gray-400 px-2 py-0.5 rounded">Firebase</span>
+                            <span class="text-[9px] font-mono bg-white/[0.04] text-gray-400 px-2 py-0.5 rounded">Embedded C++</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4: CERTIFICATIONS -->
+            <section class="portfolio-section space-y-6 py-8 border-b border-white/[0.04]" id="section-credentials">
+                <div>
+                    <h3 class="text-2xl font-bold tracking-tight">Licenses & Certifications</h3>
+                    <div class="h-0.5 w-12 bg-brand-blue rounded mt-2"></div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- AWS Architect -->
+                    <div class="certificate-badge-card p-5 border border-white/[0.08] rounded-xl bg-[#0d1321]/60 flex gap-4 items-start">
+                        <div class="w-10 h-10 rounded-lg bg-white/[0.03] border border-white/[0.06] flex items-center justify-center flex-shrink-0">
+                            <i class="fa-brands fa-aws text-orange-500 text-lg"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm">AWS Certified Solutions Architect – Associate (SAA-C03)</h4>
+                            <span class="text-[10px] text-gray-500 block">Amazon Web Services (AWS)</span>
+                            <p class="text-[11px] text-gray-400 mt-2">Validation of serverless infrastructure design, VPC deployment pipelines, security IAM architectures, and scalable cloud configurations.</p>
+                            <a href="https://www.credly.com/users/sanjay-d.c2086397" target="_blank" class="text-[10px] font-semibold text-brand-blue inline-flex items-center gap-1 mt-3">Verify Badge <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- MongoDB -->
+                    <div class="certificate-badge-card p-5 border border-white/[0.08] rounded-xl bg-[#0d1321]/60 flex gap-4 items-start">
+                        <div class="w-10 h-10 rounded-lg bg-white/[0.03] border border-white/[0.06] flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-database text-[#10b981] text-lg"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm">Securing MongoDB Self-Managed — Auth & Auth</h4>
+                            <span class="text-[10px] text-gray-500 block">MongoDB • Issued 2026</span>
+                            <p class="text-[11px] text-gray-400 mt-2">Hands-on understanding of database authentication, role-based access control (RBAC), and secure database configurations.</p>
+                        </div>
+                    </div>
+
+                    <!-- Linux Foundation -->
+                    <div class="certificate-badge-card p-5 border border-white/[0.08] rounded-xl bg-[#0d1321]/60 flex gap-4 items-start">
+                        <div class="w-10 h-10 rounded-lg bg-white/[0.03] border border-white/[0.06] flex items-center justify-center flex-shrink-0">
+                            <i class="fa-brands fa-linux text-gray-400 text-lg"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm">Cybersecurity Essentials (LFC108)</h4>
+                            <span class="text-[10px] text-gray-500 block">The Linux Foundation • 2026</span>
+                            <p class="text-[11px] text-gray-400 mt-2">Core system authorization procedures, packet filters configuration, log reviews, and secure access audits.</p>
+                        </div>
+                    </div>
+
+                    <!-- Google AI -->
+                    <div class="certificate-badge-card p-5 border border-white/[0.08] rounded-xl bg-[#0d1321]/60 flex gap-4 items-start">
+                        <div class="w-10 h-10 rounded-lg bg-white/[0.03] border border-white/[0.06] flex items-center justify-center flex-shrink-0">
+                            <i class="fa-brands fa-google text-[#4285F4] text-lg"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm">AI Fundamentals</h4>
+                            <span class="text-[10px] text-gray-500 block">Google • Issued Jun 2026</span>
+                            <p class="text-[11px] text-gray-400 mt-2">Fundamentals of artificial intelligence, machine learning pipelines, deep learning networks, and computer vision classification paradigms.</p>
+                            <a href="https://www.credly.com/users/sanjay-d.c2086397" target="_blank" class="text-[10px] font-semibold text-brand-blue inline-flex items-center gap-1 mt-3">Verify Badge <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- ISC2 -->
+                    <div class="certificate-badge-card p-5 border border-white/[0.08] rounded-xl bg-[#0d1321]/60 flex gap-4 items-start">
+                        <div class="w-10 h-10 rounded-lg bg-white/[0.03] border border-white/[0.06] flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-shield-halved text-[#10b981] text-lg"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm">Security Concepts & Practices</h4>
+                            <span class="text-[10px] text-gray-500 block">ISC2 • Issued Jun 2026</span>
+                            <p class="text-[11px] text-gray-400 mt-2">Core system security baselines, network risk matrices, access management control, and cryptography implementations.</p>
+                            <a href="https://www.credly.com/users/sanjay-d.c2086397" target="_blank" class="text-[10px] font-semibold text-brand-blue inline-flex items-center gap-1 mt-3">Verify Badge <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Microsoft AI -->
+                    <div class="certificate-badge-card p-5 border border-white/[0.08] rounded-xl bg-[#0d1321]/60 flex gap-4 items-start">
+                        <div class="w-10 h-10 rounded-lg bg-white/[0.03] border border-white/[0.06] flex items-center justify-center flex-shrink-0">
+                            <i class="fa-brands fa-microsoft text-[#00A4EF] text-lg"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm">AI Skills Fest 2026</h4>
+                            <span class="text-[10px] text-gray-500 block">Microsoft • Issued Jun 2026</span>
+                            <p class="text-[11px] text-gray-400 mt-2">Azure Cognitive Service orchestration, model customizations, and prompt flow pipeline architectures.</p>
+                            <a href="https://www.credly.com/users/sanjay-d.c2086397" target="_blank" class="text-[10px] font-semibold text-brand-blue inline-flex items-center gap-1 mt-3">Verify Badge <i class="fa-solid fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Coursera Power BI -->
+                    <div class="certificate-badge-card p-5 border border-white/[0.08] rounded-xl bg-[#0d1321]/60 flex gap-4 items-start">
+                        <div class="w-10 h-10 rounded-lg bg-white/[0.03] border border-white/[0.06] flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-chart-line text-[#cbd5e1] text-lg"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm">Power BI Fundamentals</h4>
+                            <span class="text-[10px] text-gray-500 block">Coursera • 2026</span>
+                            <p class="text-[11px] text-gray-400 mt-2">Data visualization dashboard constructions, correlation metrics, ETL transformations, and analytical aggregates reporting.</p>
+                        </div>
+                    </div>
+
+                    <!-- Quantium Forage -->
+                    <div class="certificate-badge-card p-5 border border-white/[0.08] rounded-xl bg-[#0d1321]/60 flex gap-4 items-start">
+                        <div class="w-10 h-10 rounded-lg bg-white/[0.03] border border-white/[0.06] flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-chart-pie text-brand-blue text-lg"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm">Data Analytics Job Simulation</h4>
+                            <span class="text-[10px] text-gray-500 block">Quantium / Forage • 2025</span>
+                            <p class="text-[11px] text-gray-400 mt-2">Performed transactional data processing, customer purchase behavior segmentation, and commercial analytics reporting.</p>
+                        </div>
+                    </div>
+
+                    <!-- Tata Group Forage -->
+                    <div class="certificate-badge-card p-5 border border-white/[0.08] rounded-xl bg-[#0d1321]/60 flex gap-4 items-start">
+                        <div class="w-10 h-10 rounded-lg bg-white/[0.03] border border-white/[0.06] flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-network-wired text-brand-purple text-lg"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-sm">Cybersecurity Analyst Job Simulation</h4>
+                            <span class="text-[10px] text-gray-500 block">Tata Group / Forage • 2025</span>
+                            <p class="text-[11px] text-gray-400 mt-2">Security operations logs auditing, threat analysis mapping, vulnerability scans, and mitigation scripting.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 5: HACKATHONS -->
+            <section class="portfolio-section space-y-6 py-8" id="section-hackathons">
+                <div>
+                    <h3 class="text-2xl font-bold tracking-tight">Hackathon Records</h3>
+                    <div class="h-0.5 w-12 bg-brand-blue rounded mt-2"></div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-6">
+                    <!-- Hackathon 1 -->
+                    <div class="hackathon-card p-6 border border-white/[0.08] rounded-xl bg-[#0d1321]/60">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <h4 class="font-bold text-base">Secure AI-Assisted Expense Tracker</h4>
+                                <span class="text-xs text-gray-500">Vellore Institute of Technology • Issued Jan 2026</span>
+                            </div>
+                            <span class="text-[10px] font-mono bg-brand-blue/10 text-brand-blue border border-brand-blue/20 px-2.5 py-1 rounded-full font-bold">MERN Stack</span>
+                        </div>
+                        <p class="text-xs text-gray-400 leading-relaxed">
+                            Participated in a hackathon focused on designing a secure, AI-assisted personal finance management system. The solution emphasized secure authentication, encrypted expense tracking, financial summaries, and AI-driven insights to improve budgeting, spending awareness, and data privacy.
+                        </p>
+                    </div>
+
+                    <!-- Hackathon 2 -->
+                    <div class="hackathon-card p-6 border border-white/[0.08] rounded-xl bg-[#0d1321]/60">
+                        <div class="flex justify-between items-start mb-3">
+                            <div>
+                                <h4 class="font-bold text-base">Intellecthon 2K25 — A National Level Ideathon</h4>
+                                <span class="text-xs text-gray-500">AVIT • 2025</span>
+                            </div>
+                            <span class="text-[10px] font-mono bg-brand-purple/10 text-brand-purple border border-brand-purple/20 px-2.5 py-1 rounded-full font-bold">Cybersecurity & DevSecOps</span>
+                        </div>
+                        <p class="text-xs text-gray-400 leading-relaxed">
+                            Engaged with bright minds and tackled key security challenges for future-proof software development. Our team presented solutions addressing real-world DevSecOps issues: from integrating vulnerability checks throughout CI/CD pipelines to boosting security awareness during rapid deployments.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Overlay Loader -->
+    <div class="loader-overlay hidden" id="loaderOverlay">
+        <div class="spinner-container">
+            <div class="spinner"></div>
+            <p id="loaderText">Loading workstation components...</p>
+        </div>
+    </div>
+
+    <!-- Script connection -->
+    <script src="app.js"></script>
+</body>
+</html>
